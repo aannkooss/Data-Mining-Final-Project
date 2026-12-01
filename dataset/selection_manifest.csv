@@ -144,3 +144,18 @@ E58_1747774233_+00958.jpg,1747774233_+00958.jpg,train,E58,High Point North,High 
 E58_1747775374_+02099.jpg,1747775374_+02099.jpg,train,E58,High Point North,High Point,2025-05-20 20:34,2099,3072,2048,fire_sequence,no,instructor_box
 E59_1748652790_+00960.jpg,1748652790_+00960.jpg,val,E59,Boucher Hill West,Boucher Hill,2025-05-31 00:37,960,3072,2048,fire_sequence,no,instructor_box
 E59_1748653930_+02100.jpg,1748653930_+02100.jpg,val,E59,Boucher Hill West,Boucher Hill,2025-05-31 00:37,2100,3072,2048,fire_sequence,yes,instructor_box
+NEG_Big-Black-Mountain-South_1793379615.jpg,Big Black Mountain South/1793379615.jpg,train,NEG,Big Black Mountain South,Big Black Mountain,,,3072,2048,negative_external,no,hpwren_archive
+NEG_Boucher-Hill-West_1795554006.jpg,Boucher Hill West/1795554006.jpg,val,NEG,Boucher Hill West,Boucher Hill,,,3072,2048,negative_external,no,hpwren_archive
+NEG_Coronado-Hills-South_1793379621.jpg,Coronado Hills South/1793379621.jpg,train,NEG,Coronado Hills South,Coronado Hills,,,3072,2048,negative_external,no,hpwren_archive
+NEG_Cuyamaca-Peak-South_1794517225.jpg,Cuyamaca Peak South/1794517225.jpg,val,NEG,Cuyamaca Peak South,Cuyamaca Peak,,,3072,2048,negative_external,no,hpwren_archive
+NEG_Green-Peak-South_1795024828.jpg,Green Peak South/1795024828.jpg,train,NEG,Green Peak South,Green Peak,,,3072,2048,negative_external,no,hpwren_archive
+NEG_High-Point-North_1795554030.jpg,High Point North/1795554030.jpg,train,NEG,High Point North,High Point,,,3072,2048,negative_external,no,hpwren_archive
+NEG_Los-Pinos-South_1795554058.jpg,Los Pinos South/1795554058.jpg,train,NEG,Los Pinos South,Los Pinos,,,3072,2048,negative_external,no,hpwren_archive
+NEG_Lyons-Peak-North_1793379635.jpg,Lyons Peak North/1793379635.jpg,train,NEG,Lyons Peak North,Lyons Peak,,,3072,2048,negative_external,yes,hpwren_archive
+NEG_Mesa-Grande-North_1795554043.jpg,Mesa Grande North/1795554043.jpg,train,NEG,Mesa Grande North,Mesa Grande,,,3072,2048,negative_external,no,hpwren_archive
+NEG_Mt-San-Miguel-North_1793379623.jpg,Mt. San Miguel North/1793379623.jpg,val,NEG,Mt. San Miguel North,Mt. San Miguel,,,3072,2048,negative_external,no,hpwren_archive
+NEG_Otay-Mountain-West_1795024855.jpg,Otay Mountain West/1795024855.jpg,train,NEG,Otay Mountain West,Otay Mountain,,,3072,2048,negative_external,no,hpwren_archive
+NEG_Santiago-Peak-South_1795554039.jpg,Santiago Peak South/1795554039.jpg,val,NEG,Santiago Peak South,Santiago Peak,,,3072,2048,negative_external,no,hpwren_archive
+NEG_Toro-Peak-East_1795554046.jpg,Toro Peak East/1795554046.jpg,train,NEG,Toro Peak East,Toro Peak,,,3072,2048,negative_external,no,hpwren_archive
+NEG_Upper-Talega-North_1795024837.jpg,Upper Talega North/1795024837.jpg,val,NEG,Upper Talega North,Upper Talega,,,3072,2048,negative_external,no,hpwren_archive
+NEG_White-Star-West_1795024801.jpg,White Star West/1795024801.jpg,train,NEG,White Star West,White Star,,,3072,2048,negative_external,no,hpwren_archive

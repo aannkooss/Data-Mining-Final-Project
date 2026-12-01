@@ -61,7 +61,7 @@ The hidden-set ranking metric averages over IoU 0.50–0.95, so loose or inconsi
 
 - Label **every** visible plume in every selected image. A missed plume teaches the model that smoke is background; that is worse than not including the image.
 - **Negative images** (no smoke) are kept with an empty label file. Aim for a mix that includes look-alikes (clouds, fog, haze, glare), not just clear-sky frames.
-- The 145 images to label are fixed in `dataset/selection_manifest.csv` (how they were picked is in the data source inventory). `python code/prepare_dataset.py --raw ~/Downloads/training` copies exactly those into `dataset/images/train` and `dataset/images/val`. Don't pick images by hand.
+- The 145 instructor images to label are fixed in `dataset/selection_manifest.csv` (how they were picked is in the data source inventory). `python code/prepare_dataset.py --raw ~/Downloads/training` copies exactly those into `dataset/images/train` and `dataset/images/val`. Don't pick images by hand.
 - The pre-ignition frames in the instructor set (filename offset is negative, e.g. `..._-00300.jpg`) are **not guaranteed** to be smoke-free: the offset is relative to the fire's logged start, and smoke can already be visible before it (all three pre-ignition frames we picked from E24 turned out to show smoke). Look at each one. If you see smoke, label it and add the file name to `dataset/preignition_smoke_ok.txt` so `check_labels.py` accepts it.
 - **Smoke-free images.** The instructor set has almost none: every sequence is a fire, and even the E24 pre-ignition frames already show a plume. Add negatives from another source (e.g. the same HPWREN cameras on days with no fire, with clouds, haze, fog or glare) with `python code/add_negatives.py --src <folder>`, one subfolder per camera. It puts each image in its camera site's split and writes an empty label file, so they need no CVAT work. Look at every frame first: there must be no smoke anywhere in it. Record the source in the data source inventory (§4 there).
 - Near-duplicate frames from the same sequence add little. Prefer frames that show the plume at different sizes and stages (first wisp, growing, large) over many identical consecutive frames.
@@ -112,7 +112,7 @@ It also prints dataset stats for the report: labeled images per split, boxes, im
 
 **Goal:** catch missing objects, false boxes, and inconsistent boundaries, and give us a number we can report for annotation consistency.
 
-**Sampling.** The sample is fixed in `dataset/qc_sample.txt` (also the `qc_sample` column of the manifest): **15 images, 10.3% of 145**: one random frame from each of 14 randomly chosen fires plus one pre-ignition frame, seed 458. It includes both train (8) and val (7) images. The reviewer must be **a different team member** from the one who labeled that fire.
+**Sampling.** The sample is fixed in `dataset/qc_sample.txt` (also the `qc_sample` column of the manifest): **16 images, 10% of 160**: one random frame from each of 14 randomly chosen fires plus one pre-ignition frame (seed 458), and one added smoke-free frame (`NEG_Lyons-Peak-North_1793379635.jpg`, low cloud near the ground, a good false-alarm test). It includes both train (9) and val (7) images. The reviewer must be **a different team member** from the one who labeled that fire.
 
 **Procedure.**
 1. The reviewer makes a separate CVAT task with the 15 files and labels them **from scratch, without seeing the existing labels**, so the check is truly independent. Export as YOLO 1.1 and put the `.txt` files in `dataset/labels_qc/`.
@@ -174,3 +174,4 @@ _[To fill in once labeling starts: add 6–10 screenshots with boxes drawn, save
 | 2026-11-25 | 0.4 | Selection trimmed to 145 images (2 or 3 per fire); QC sample redrawn (15 images). | |
 | 2026-11-25 | 0.5 | Negative offsets don't guarantee no smoke; confirmed pre-ignition smoke frames go in `dataset/preignition_smoke_ok.txt`. | |
 | 2026-11-25 | 0.6 | Smoke-free images from another source are added with `add_negatives.py` (empty labels, split by camera site). | |
+| 2026-12-01 | 0.7 | 15 smoke-free HPWREN frames added (160 images); one of them added to the QC sample (16, 10%). | |

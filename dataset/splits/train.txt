@@ -109,3 +109,13 @@ images/train/E57_1747431835_+00299.jpg
 images/train/E57_1747433455_+01919.jpg
 images/train/E58_1747774233_+00958.jpg
 images/train/E58_1747775374_+02099.jpg
+images/train/NEG_Big-Black-Mountain-South_1793379615.jpg
+images/train/NEG_Coronado-Hills-South_1793379621.jpg
+images/train/NEG_Green-Peak-South_1795024828.jpg
+images/train/NEG_High-Point-North_1795554030.jpg
+images/train/NEG_Los-Pinos-South_1795554058.jpg
+images/train/NEG_Lyons-Peak-North_1793379635.jpg
+images/train/NEG_Mesa-Grande-North_1795554043.jpg
+images/train/NEG_Otay-Mountain-West_1795024855.jpg
+images/train/NEG_Toro-Peak-East_1795554046.jpg
+images/train/NEG_White-Star-West_1795024801.jpg

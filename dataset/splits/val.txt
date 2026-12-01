@@ -32,3 +32,8 @@ images/val/E44_1730407284_+00420.jpg
 images/val/E44_1730408785_+01921.jpg
 images/val/E59_1748652790_+00960.jpg
 images/val/E59_1748653930_+02100.jpg
+images/val/NEG_Boucher-Hill-West_1795554006.jpg
+images/val/NEG_Cuyamaca-Peak-South_1794517225.jpg
+images/val/NEG_Mt-San-Miguel-North_1793379623.jpg
+images/val/NEG_Santiago-Peak-South_1795554039.jpg
+images/val/NEG_Upper-Talega-North_1795024837.jpg

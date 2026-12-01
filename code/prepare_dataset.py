@@ -15,9 +15,9 @@ example after the selection was trimmed), the script lists them. Add
 dataset/unused/ instead of deleting them.
 
 Smoke-free images added with code/add_negatives.py (role negative_external)
-are not in the instructor folder. Pass --neg-raw with the folder you gave
-add_negatives.py to copy them too; their empty label files are recreated if
-missing. Without --neg-raw they are skipped, not reported as missing.
+are not in the instructor folder. They are read from dataset/negatives_raw/
+(committed in the repo) or from --neg-raw if given; their empty label files
+are recreated if missing.
 
 The raw images are never modified. Nothing is deleted.
 """
@@ -35,7 +35,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--raw", required=True, help="folder with the instructor's raw .jpg files")
     ap.add_argument("--out", default=str(DATASET), help="dataset root (default: dataset/)")
-    ap.add_argument("--neg-raw", help="folder given to add_negatives.py (one subfolder per camera)")
+    ap.add_argument("--neg-raw", help="folder given to add_negatives.py (default: dataset/negatives_raw)")
     ap.add_argument("--move-extra", action="store_true",
                     help="move images/labels not in the manifest into <out>/unused/")
     args = ap.parse_args()
@@ -44,7 +44,12 @@ def main():
     out = Path(args.out).expanduser().resolve()
     rows = list(csv.DictReader(open(DATASET / "selection_manifest.csv", newline="")))
 
-    neg_raw = Path(args.neg_raw).expanduser().resolve() if args.neg_raw else None
+    if args.neg_raw:
+        neg_raw = Path(args.neg_raw).expanduser().resolve()
+    elif (DATASET / "negatives_raw").is_dir():
+        neg_raw = DATASET / "negatives_raw"  # smoke-free frames committed in the repo
+    else:
+        neg_raw = None
     missing = []
     copied = skipped_neg = 0
     for split in ("train", "val"):
