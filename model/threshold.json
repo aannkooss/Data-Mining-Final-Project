@@ -1,0 +1,7 @@
+{
+  "conf": 0.07,
+  "rule": "max_f1",
+  "weights": "runs/exp_imgsz960/weights/best.pt",
+  "eval": "results/eval/exp_imgsz960",
+  "imgsz": 960
+}

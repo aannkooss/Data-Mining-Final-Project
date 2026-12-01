@@ -1,0 +1,46 @@
+{
+  "weights": "runs/exp_aug/weights/best.pt",
+  "data": "dataset/data.yaml",
+  "split": "val",
+  "imgsz": 640,
+  "n_images": 39,
+  "n_gt_boxes": 35,
+  "mAP50_95": 0.2829222311916114,
+  "AP50": 0.5932832525384841,
+  "ultralytics_precision": 0.8352746953336279,
+  "ultralytics_recall": 0.5142857142857142,
+  "chosen_threshold": {
+    "rule": "max_f1",
+    "iou_match": 0.5,
+    "conf": 0.25,
+    "precision": 0.95,
+    "recall": 0.5428571428571428,
+    "f1": 0.6909090909090908,
+    "tp": 19,
+    "fp": 1,
+    "fn": 16
+  },
+  "image_level": {
+    "smoke_images_detected": "20/34",
+    "smoke_image_recall": 0.5882352941176471,
+    "clean_images_with_false_alarm": "0/5",
+    "false_alarm_rate": 0.0
+  },
+  "speed_ms_per_image": {
+    "preprocess": 0.1,
+    "inference": 6.85,
+    "loss": 0.0,
+    "postprocess": 1.66
+  },
+  "environment": {
+    "python": "3.12.7",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "processor": "arm",
+    "torch": "2.15.0",
+    "cuda_available": false,
+    "gpu": "Apple MPS",
+    "ultralytics": "8.4.218",
+    "git_commit": "f53ee8f0b4627c547536b372e79fa6f2f469256a",
+    "git_dirty": true
+  }
+}
