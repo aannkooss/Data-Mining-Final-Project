@@ -1,0 +1,45 @@
+{
+  "weights": "runs/exp_imgsz960/weights/best.pt",
+  "data": "/home/user/Data-Mining-Final-Project/dataset/data.yaml",
+  "split": "val",
+  "imgsz": 960,
+  "n_images": 39,
+  "n_gt_boxes": 35,
+  "mAP50_95": 0.3637417869564287,
+  "AP50": 0.6836724976566799,
+  "ultralytics_precision": 0.9083601692131773,
+  "ultralytics_recall": 0.6285714285714286,
+  "chosen_threshold": {
+    "rule": "max_f1",
+    "iou_match": 0.5,
+    "conf": 0.07,
+    "precision": 0.7575757575757576,
+    "recall": 0.7142857142857143,
+    "f1": 0.7352941176470589,
+    "tp": 25,
+    "fp": 8,
+    "fn": 10
+  },
+  "image_level": {
+    "smoke_images_detected": "26/34",
+    "smoke_image_recall": 0.7647058823529411,
+    "clean_images_with_false_alarm": "1/5",
+    "false_alarm_rate": 0.2
+  },
+  "speed_ms_per_image": {
+    "preprocess": 3.92,
+    "inference": 79.06,
+    "loss": 0.0,
+    "postprocess": 11.31
+  },
+  "environment": {
+    "python": "3.13.18",
+    "platform": "Linux-6.18.44-fc-v1045-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "torch": "2.15.0+cu132",
+    "cuda_available": false,
+    "ultralytics": "8.4.218",
+    "git_commit": "f53ee8f0b4627c547536b372e79fa6f2f469256a",
+    "git_dirty": true
+  }
+}
