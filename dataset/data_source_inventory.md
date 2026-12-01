@@ -12,8 +12,8 @@ Every image in our dataset comes from one of three source types, as required by 
 |---|---|---|---|---|---|---|---|
 | `INSTR` | Instructor-provided | Raw unlabeled images from the course Nevadabox | 1,664 | 145 | _TBD_ (≤ 142) | _TBD_ (≥ 3) | Provided by the instructor for this course |
 | `TEAM-*` | Team-collected | _none yet_ | — | — | — | — | — |
-| `EXT-HPWREN-NEG` | External (planned) | Smoke-free frames from the same HPWREN cameras on days with no fire, added with `code/add_negatives.py` | — | 0 so far (target 10–15) | 0 | 0 so far | _check and record HPWREN's terms of use before adding_ |
-| **Total** | | | | 145 | _TBD_ | _TBD_ | |
+| `EXT-HPWREN-NEG` | External | Smoke-free frames from the same HPWREN cameras on days with no fire (Oct–Nov 2026), added with `code/add_negatives.py` | — | 15 (10 train, 5 val) | 0 | 15 | HPWREN public camera archive; credit HPWREN (see §4) |
+| **Total** | | | | 160 | _TBD_ | _TBD_ | |
 
 Fill in "Positives" and "Negatives" from `python code/check_labels.py` once labeling is done (142 fire-sequence frames and 3 pre-ignition frames were picked; the 3 pre-ignition frames turned out to show smoke, so negatives are only frames with an empty label file), so the numbers here match the split files exactly.
 
@@ -72,9 +72,11 @@ None yet. Every external source must be documented and legally usable for an aca
 
 | Source ID | Name | URL | Licence | Citation | # images used | How selected | Labels reused or relabeled? |
 |---|---|---|---|---|---|---|---|
-| `EXT-HPWREN-NEG` | HPWREN camera archive, same cameras as `INSTR` | _[archive page used]_ | _[terms of use, checked on (date)]_ | High Performance Wireless Research and Education Network (HPWREN), UC San Diego | _[n]_ | Days with no fire in our set (not within a day of any fire date in the manifest), chosen to show clouds, haze, fog, glare or dust; each frame checked by eye for smoke | None needed: empty label files |
+| `EXT-HPWREN-NEG` | HPWREN camera archive, same cameras as `INSTR` | https://www.hpwren.ucsd.edu/cameras/ (images from `cdn.hpwren.ucsd.edu/MTA/<camera>/large/<date>/Q<n>/<unix_ts>.jpg`) | Public archive; HPWREN asks users to acknowledge it (https://www.hpwren.ucsd.edu/). _Team: confirm the wording before the report._ | High Performance Wireless Research and Education Network (HPWREN), UC San Diego | 15 | One frame per camera from 15 cameras already in `INSTR` (10 train-site, 5 val-site), on 2026-10-30, 11-12, 11-18 or 11-24 around 10:00 or 13:00 local, chosen for fog, overcast, cumulus, cirrus, haze or sun glare. Every frame checked at full resolution for smoke; two candidates were rejected because they showed a real fire plume (High Point North 2026-11-12, White Star West 2026-11-24). | None needed: empty label files |
 
-**Adding the HPWREN negatives.** Download the frames into one subfolder per camera, named exactly like the camera in `selection_manifest.csv` (e.g. `~/Downloads/negatives/Los Pinos South/`). Then run `python code/add_negatives.py --src ~/Downloads/negatives --dry-run` to preview and the same without `--dry-run` to add them. The script puts each frame in its camera site's split (so no camera ends up in both train and val), copies it to `dataset/images/<split>/NEG_<camera>_<name>.jpg`, writes an empty label file, and adds rows to the manifest (`role` = `negative_external`, `event` = `NEG`) and the split files. Aim for roughly 10 in train and 4 or 5 in val, so the val set can also measure false alarms.
+The 15 frames are committed in `dataset/negatives_raw/<camera>/<unix_ts>.jpg` (about 6 MB), so `prepare_dataset.py` copies them into `dataset/images/` automatically. They are from 2026, years after every `INSTR` fire (2021–2025), so they can't show any fire in our set.
+
+**Adding more HPWREN negatives.** Download the frames into one subfolder per camera, named exactly like the camera in `selection_manifest.csv` (e.g. `~/Downloads/negatives/Los Pinos South/`). Then run `python code/add_negatives.py --src ~/Downloads/negatives --dry-run` to preview and the same without `--dry-run` to add them. The script puts each frame in its camera site's split (so no camera ends up in both train and val), copies it to `dataset/images/<split>/NEG_<camera>_<name>.jpg`, writes an empty label file, and adds rows to the manifest (`role` = `negative_external`, `event` = `NEG`) and the split files. Aim for roughly 10 in train and 4 or 5 in val, so the val set can also measure false alarms.
 
 Guidance:
 
@@ -91,11 +93,11 @@ The brief asks us to split by sequence, camera, location, or event whenever that
 
 | Split | File | Sites | Events | # images | # positives | # negatives | # boxes |
 |---|---|---|---|---|---|---|---|
-| Train | `dataset/splits/train.txt` | 19 | 45 | 111 | _TBD_ | _TBD_ | _TBD_ |
-| Internal val | `dataset/splits/val.txt` | 6: Mt. San Miguel, Mt. Wilson, Cuyamaca Peak, Boucher Hill, Santiago Peak, Upper Talega | 14 | 34 | _TBD_ | _TBD_ | _TBD_ |
+| Train | `dataset/splits/train.txt` | 19 | 45 | 121 (111 + 10 smoke-free) | _TBD_ | _TBD_ | _TBD_ |
+| Internal val | `dataset/splits/val.txt` | 6: Mt. San Miguel, Mt. Wilson, Cuyamaca Peak, Boucher Hill, Santiago Peak, Upper Talega | 14 | 39 (34 + 5 smoke-free) | _TBD_ | _TBD_ | _TBD_ |
 
 - Ratio 77/23 by image count. The val sites were chosen by hand (no random seed) to cover both San Diego County and the Los Angeles / Orange County cameras, so val measures generalization to unseen views.
-- The 10% QC sample (`dataset/qc_sample.txt`, 15 images) was drawn with seed 458: one random frame from each of 14 randomly chosen fires plus one pre-ignition frame.
+- The 10% QC sample (`dataset/qc_sample.txt`, 16 of 160 images) was drawn with seed 458: one random frame from each of 14 randomly chosen fires plus one pre-ignition frame, plus one smoke-free HPWREN frame added by hand.
 - Team-collected and external images go into **train only**, unless we have a specific reason (e.g. a cross-source generalization experiment), so the internal val set stays comparable to the instructor's data.
 
 ---
@@ -120,3 +122,4 @@ Images that we looked at and decided not to use, with the reason. This includes 
 | 2026-11-25 | Trimmed the selection to 145 images (2 or 3 per fire, every camera view kept) and redrew the 10% QC sample (15 images). | |
 | 2026-11-25 | The 3 picked pre-ignition frames show smoke; kept as positives and listed in `dataset/preignition_smoke_ok.txt`. | |
 | 2026-11-25 | Found the instructor set has no smoke-free frames; planned `EXT-HPWREN-NEG` negatives and added `code/add_negatives.py`. | |
+| 2026-12-01 | Added 15 `EXT-HPWREN-NEG` smoke-free frames (10 train, 5 val) in `dataset/negatives_raw/`; selection now 160 images. Labeled the missed plume on E58_1747775374_+02099. | |
