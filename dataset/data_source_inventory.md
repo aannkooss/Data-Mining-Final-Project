@@ -15,6 +15,8 @@ Every image in our dataset comes from one of three source types, as required by 
 | `EXT-HPWREN-NEG` | External | Smoke-free frames from the same HPWREN cameras on days with no fire (Oct–Nov 2026), added with `code/add_negatives.py` | — | 15 (10 train, 5 val) | 0 | 15 | HPWREN public camera archive; credit HPWREN (see §4) |
 | **Total** | | | | 160 | 143 | 17 | |
 
+The 160 selected images with their labels are packaged as [wildfire_smoke_dataset.zip](https://drive.google.com/file/d/12KHbvqwmugaJthxOF1EF-l7B_2A2S2Tt/view?usp=sharing) (Google Drive), built with `code/make_dataset_zip.py`.
+
 Counts are taken from the committed label files (2026-12-02): a positive has at least one box, a negative has an empty label file. Of the 145 instructor frames, 143 have smoke boxes (including the 3 pre-ignition frames, which show smoke) and 2 were labeled smoke-free (`E01_1610044421_+00120`, `E55_1746132227_+00300`). With the 15 HPWREN frames that gives **143 positives and 17 negatives, 149 boxes** in total. Re-check with `python code/check_labels.py` after any label change.
 
 **The instructor set has almost no smoke-free frames.** Every sequence is a fire, and all 40 pre-ignition frames belong to E24, whose earliest frame (−2400 s) already shows a plume on the horizon. So negatives have to come from another source (§4).
