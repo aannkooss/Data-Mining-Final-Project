@@ -193,7 +193,7 @@ def main() -> None:
 
     if args.save_threshold:
         save_json({"conf": conf, "rule": metrics["chosen_threshold"]["rule"], "weights": str(args.weights),
-                   "eval": str(out)}, THRESHOLD_FILE)
+                   "eval": str(out), "imgsz": args.imgsz}, THRESHOLD_FILE)
         print(f"Saved threshold {conf} to {THRESHOLD_FILE}")
 
     print(f"\nmAP@0.5:0.95 {metrics['mAP50_95']:.4f} | AP@0.5 {metrics['AP50']:.4f}")
