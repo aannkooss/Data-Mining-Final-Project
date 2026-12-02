@@ -1,0 +1,17 @@
+image,main_boxes,reviewer_boxes,matched,mean_iou,status
+E05_1612894407_+01440.jpg,1,1,1,0.55,agree
+E06_1628645220_+02040.jpg,1,1,0,0.47,discuss
+E19_1719856139_+01081.jpg,1,1,1,0.76,agree
+E23_1721430592_+01979.jpg,1,1,1,0.84,agree
+E24_1722194041_-02400.jpg,,,,,missing reviewer labels
+E29_1724458878_+00060.jpg,,,,,missing reviewer labels
+E32_1725317452_+00419.jpg,,,,,missing reviewer labels
+E33_1725411209_+01919.jpg,1,1,1,0.77,agree
+E34_1725562348_+00060.jpg,1,1,0,0.45,discuss
+E39_1727220116_+01920.jpg,1,1,1,0.75,agree
+E42_1728337917_+01260.jpg,1,1,1,0.74,agree
+E43_1730403864_+02160.jpg,1,1,1,0.76,agree
+E46_1731110086_+00840.jpg,,,,,missing reviewer labels
+E57_1747431835_+00299.jpg,1,1,1,0.82,agree
+E59_1748653930_+02100.jpg,1,1,1,0.51,agree
+NEG_Lyons-Peak-North_1793379635.jpg,,,,,missing reviewer labels
