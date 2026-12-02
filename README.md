@@ -24,6 +24,8 @@ confidence threshold (0.07), both read from `model/threshold.json`, so no extra 
 
 ## Dataset images (submitted separately)
 
+**Download the labeled dataset:** [wildfire_smoke_dataset.zip](https://drive.google.com/file/d/12KHbvqwmugaJthxOF1EF-l7B_2A2S2Tt/view?usp=sharing) (Google Drive). Unzip it into the repo root to get `dataset/images/`.
+
 The images are **not in git**: the 145 instructor images are large and come from the course Box folder,
 so `dataset/images/` is in `.gitignore`. Only the labels, split lists, manifest and the 15 small
 HPWREN smoke-free frames (`dataset/negatives_raw/`) are committed. To hand in the image set:
@@ -40,7 +42,7 @@ HPWREN smoke-free frames (`dataset/negatives_raw/`) are committed. To hand in th
 3. Upload `wildfire_smoke_dataset.zip` to the team's Box (or Google Drive) folder, share it with the
    instructor (view access, anyone with the link at the university), and paste the link here and in the report:
 
-   **Dataset zip:** _TEAM: paste Box/Drive link_
+   **Dataset zip (160 images + labels, splits, data.yaml):** [wildfire_smoke_dataset.zip on Google Drive](https://drive.google.com/file/d/12KHbvqwmugaJthxOF1EF-l7B_2A2S2Tt/view?usp=sharing)
 
 Don't commit the zip or the instructor images to this repo (the zip name is already in `.gitignore`).
 
