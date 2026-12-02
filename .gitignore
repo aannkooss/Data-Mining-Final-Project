@@ -11,3 +11,4 @@ __pycache__/
 dataset/labels.cache
 dataset/labels/*.cache
 dataset/unused/
+wildfire_smoke_dataset.zip

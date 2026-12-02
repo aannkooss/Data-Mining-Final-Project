@@ -13,6 +13,7 @@ The random seed is **42** everywhere (`model/train_config.yaml`, splits, samplin
 | `train.py` | Fine-tunes a pretrained YOLO with `model/train_config.yaml`, records seed + versions + hardware |
 | `eval.py` | mAP@0.5:0.95, AP@0.5, P/R/F1, threshold choice, per-image and per-box error tables |
 | `predict.py` | Final inference: image id, boxes, class scores → CSV + JSON |
+| `make_dataset_zip.py` | Zips `dataset/images/` with labels, splits and `data.yaml` for the Box/Drive submission |
 | `visualize.py` | Label QC sheets, FP/FN galleries, threshold curves, experiment comparison |
 | `common.py` | Shared helpers (seed, label I/O, IoU matching) |
 
@@ -90,9 +91,10 @@ with a contact sheet for each. Pick at least three FPs and three FNs for the rep
 
 ```bash
 python code/train.py --config model/<chosen>.yaml --promote       # or copy runs/<best>/weights/best.pt to model/best.pt
-python code/eval.py --weights model/best.pt --name final --save-threshold
+python code/eval.py --weights model/best.pt --imgsz 960 --name final --save-threshold
 ```
 
+Pass the `--imgsz` the chosen model was trained at (960 for the final model); it is saved in `threshold.json` with the threshold.
 This writes `model/best.pt`, `model/best_config.yaml` (exact config used) and `model/threshold.json`.
 
 ## 7. Inference (what the instructor runs)
@@ -103,7 +105,9 @@ python code/predict.py --source /path/to/hidden_images --out predictions
 
 Writes `predictions/predictions.csv` (one row per box: `image_id, class_id, class_name, score,
 x1, y1, x2, y2` in pixels, plus normalized `xc, yc, w, h`) and `predictions/predictions.json`
-(every image, including those with no boxes). The threshold comes from `model/threshold.json`.
+(every image, including those with no boxes). The threshold (0.07) and the image size (960, what
+`model/best.pt` was trained at) both come from `model/threshold.json`; `--conf` and `--imgsz` override them.
+With other `--weights`, the image size is read from that checkpoint's training settings.
 For mAP scoring use `--conf 0.001` so low-confidence boxes are kept.
 Add `--save-txt` for YOLO-format label files with scores, `--save-images` for drawn boxes.
 
