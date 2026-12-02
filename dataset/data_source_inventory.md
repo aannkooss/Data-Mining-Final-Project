@@ -113,16 +113,3 @@ Images that we looked at and decided not to use, with the reason. This includes 
 | | | |
 
 ---
-
-## 7. Changelog
-
-| Date | Change | By |
-|---|---|---|
-| 2026-11-25 | First draft; profiled the 1,664 instructor images. | |
-| 2026-11-25 | Picked 578 images, read camera names, fixed the site-level train/val split and the 10% QC sample. | |
-| 2026-11-25 | Trimmed the selection to 265 images (4 to 6 per fire) and redrew the 10% QC sample (27 images). | |
-| 2026-11-25 | Trimmed the selection to 145 images (2 or 3 per fire, every camera view kept) and redrew the 10% QC sample (15 images). | |
-| 2026-11-25 | The 3 picked pre-ignition frames show smoke; kept as positives and listed in `dataset/preignition_smoke_ok.txt`. | |
-| 2026-11-25 | Found the instructor set has no smoke-free frames; planned `EXT-HPWREN-NEG` negatives and added `code/add_negatives.py`. | |
-| 2026-12-01 | Added 15 `EXT-HPWREN-NEG` smoke-free frames (10 train, 5 val) in `dataset/negatives_raw/`; selection now 160 images. Labeled the missed plume on E58_1747775374_+02099. | |
-| 2026-12-02 | Filled in positive/negative/box counts from the label files (143 positives, 17 negatives, 149 boxes). | |
