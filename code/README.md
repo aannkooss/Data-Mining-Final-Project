@@ -31,6 +31,8 @@ then run the same commands with a `!` in front. Use `--device 0` for the GPU.
 All three scripts need only Python 3. Labeling rules and the CVAT workflow are in `dataset/annotation_guide.md`; how images were picked and split is in `dataset/data_source_inventory.md`.
 
 ```bash
+python code/prepare_dataset.py --from-zip ~/Downloads/wildfire_smoke_dataset.zip   # team zip from Google Drive (see main README)
+# or, from the instructor's raw download:
 python code/prepare_dataset.py --raw ~/Downloads/training   # copy the 160 picked images, write dataset/data.yaml
 # ... label in CVAT, export YOLO 1.1 into dataset/labels/{train,val}/ ...
 python code/check_labels.py                                  # fix everything it reports before training

@@ -7,7 +7,12 @@ sequence sort together while labeling. Also writes dataset/data.yaml with
 absolute paths and creates the empty labels/ folders.
 
 Usage (from the repo root):
-    python code/prepare_dataset.py --raw ~/Downloads/training
+    python code/prepare_dataset.py --raw ~/Downloads/training             # from the instructor download
+    python code/prepare_dataset.py --from-zip ~/Downloads/wildfire_smoke_dataset.zip   # from the team's zip
+
+--from-zip takes the zip built by code/make_dataset_zip.py (shared on Google
+Drive, link in README.md), extracts only its images into dataset/images/
+(labels and splits come from git), and writes data.yaml for this machine.
 
 If dataset/images/ holds images that are no longer in the manifest (for
 example after the selection was trimmed), the script lists them. Add
@@ -25,23 +30,45 @@ import argparse
 import csv
 import shutil
 import sys
+import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 DATASET = REPO / "dataset"
 
 
+def extract_images(zip_path: Path, out: Path) -> int:
+    """Extract dataset/images/{train,val}/* from the team zip into <out>/images/."""
+    n = 0
+    with zipfile.ZipFile(zip_path) as zf:
+        for name in zf.namelist():
+            parts = Path(name).parts
+            if len(parts) != 4 or parts[:2] != ("dataset", "images") or parts[2] not in ("train", "val"):
+                continue  # labels, splits and data.yaml come from git / are rewritten below
+            dst = out / "images" / parts[2] / parts[3]
+            dst.parent.mkdir(parents=True, exist_ok=True)
+            with zf.open(name) as fsrc, open(dst, "wb") as fdst:
+                shutil.copyfileobj(fsrc, fdst)
+            n += 1
+    return n
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--raw", required=True, help="folder with the instructor's raw .jpg files")
+    src = ap.add_mutually_exclusive_group(required=True)
+    src.add_argument("--raw", help="folder with the instructor's raw .jpg files")
+    src.add_argument("--from-zip", help="wildfire_smoke_dataset.zip from code/make_dataset_zip.py")
     ap.add_argument("--out", default=str(DATASET), help="dataset root (default: dataset/)")
     ap.add_argument("--neg-raw", help="folder given to add_negatives.py (default: dataset/negatives_raw)")
     ap.add_argument("--move-extra", action="store_true",
                     help="move images/labels not in the manifest into <out>/unused/")
     args = ap.parse_args()
 
-    raw = Path(args.raw).expanduser().resolve()
     out = Path(args.out).expanduser().resolve()
+    raw = Path(args.raw).expanduser().resolve() if args.raw else None
+    if args.from_zip:
+        extracted = extract_images(Path(args.from_zip).expanduser(), out)
+        print(f"Extracted {extracted} images from {args.from_zip} into {out / 'images'}")
     rows = list(csv.DictReader(open(DATASET / "selection_manifest.csv", newline="")))
 
     if args.neg_raw:
@@ -67,13 +94,15 @@ def main():
             if neg_raw is None:
                 skipped_neg += 1
                 continue
-        src = (neg_raw if external else raw) / r["source_file"]
-        if not src.exists():
+        if dst.exists():
+            continue
+        src_dir = neg_raw if external else raw
+        src = src_dir / r["source_file"] if src_dir else None
+        if src is None or not src.exists():
             missing.append(r["source_file"])
             continue
-        if not dst.exists():
-            shutil.copy2(src, dst)
-            copied += 1
+        shutil.copy2(src, dst)
+        copied += 1
 
     wanted = {(r["split"], r["dataset_file"]) for r in rows}
     extra = sorted(p for split in ("train", "val") for p in (out / "images" / split).glob("*")
@@ -107,7 +136,8 @@ def main():
         print(f"{len(extra)} images in {out / 'images'} are no longer in the manifest. "
               "Re-run with --move-extra to move them into dataset/unused/.")
     if missing:
-        print("Missing from --raw folder:", *missing[:20], sep="\n  ")
+        where = "--raw folder" if raw else "zip"
+        print(f"Missing from {where}:", *missing[:20], sep="\n  ")
         sys.exit(1)
 
 
