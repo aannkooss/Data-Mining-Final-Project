@@ -2,8 +2,7 @@
 
 **Version:** 0.5 · **Class list:** `0: smoke` · **Label format:** YOLO bounding box (`class x_center y_center width height`, normalized 0–1)
 
-This guide is the team's operational definition of smoke and the rules every annotator follows. If you hit a case this guide does not cover, do not guess: tag the image `ambiguous` (see §6), and we add a rule here so the next person handles it the same way. Every change to this guide gets a line in the changelog at the bottom.
-
+This guide is the team's operational definition of smoke and the rules every annotator follows. 
 ---
 
 ## 1. What counts as smoke
@@ -163,15 +162,3 @@ These tags are not training labels. They exist so we can break down errors by ca
 _[To fill in once labeling starts: add 6–10 screenshots with boxes drawn, saved under `dataset/qc/examples/`. At minimum: a clean plume, a faint early plume, an occluded plume, two separate plumes, a large diffuse plume, a cloud negative, a fog/haze negative, and one ambiguous case with the team's decision.]_
 
 ---
-
-## Changelog
-
-| Date | Version | Change | By |
-|---|---|---|---|
-| 2026-11-25 | 0.1 | First draft from the project brief. | |
-| 2026-11-25 | 0.2 | Tool set to CVAT with export steps; fixed image selection; `check_labels.py` and an independent 10% relabel with `qc_compare.py`. | |
-| 2026-11-25 | 0.3 | Selection trimmed to 265 images (4 to 6 per fire); QC sample redrawn (27 images). | |
-| 2026-11-25 | 0.4 | Selection trimmed to 145 images (2 or 3 per fire); QC sample redrawn (15 images). | |
-| 2026-11-25 | 0.5 | Negative offsets don't guarantee no smoke; confirmed pre-ignition smoke frames go in `dataset/preignition_smoke_ok.txt`. | |
-| 2026-11-25 | 0.6 | Smoke-free images from another source are added with `add_negatives.py` (empty labels, split by camera site). | |
-| 2026-12-01 | 0.7 | 15 smoke-free HPWREN frames added (160 images); one of them added to the QC sample (16, 10%). | |
