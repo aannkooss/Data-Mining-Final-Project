@@ -10,12 +10,12 @@ Every image in our dataset comes from one of three source types, as required by 
 
 | Source ID | Type | Description | Raw images available | Images selected | Positives | Negatives | Licence / permission |
 |---|---|---|---|---|---|---|---|
-| `INSTR` | Instructor-provided | Raw unlabeled images from the course Nevadabox | 1,664 | 145 | _TBD_ (≤ 142) | _TBD_ (≥ 3) | Provided by the instructor for this course |
+| `INSTR` | Instructor-provided | Raw unlabeled images from the course Nevadabox | 1,664 | 145 | 143 | 2 | Provided by the instructor for this course |
 | `TEAM-*` | Team-collected | _none yet_ | — | — | — | — | — |
 | `EXT-HPWREN-NEG` | External | Smoke-free frames from the same HPWREN cameras on days with no fire (Oct–Nov 2026), added with `code/add_negatives.py` | — | 15 (10 train, 5 val) | 0 | 15 | HPWREN public camera archive; credit HPWREN (see §4) |
-| **Total** | | | | 160 | _TBD_ | _TBD_ | |
+| **Total** | | | | 160 | 143 | 17 | |
 
-Fill in "Positives" and "Negatives" from `python code/check_labels.py` once labeling is done (142 fire-sequence frames and 3 pre-ignition frames were picked; the 3 pre-ignition frames turned out to show smoke, so negatives are only frames with an empty label file), so the numbers here match the split files exactly.
+Counts are taken from the committed label files (2026-12-02): a positive has at least one box, a negative has an empty label file. Of the 145 instructor frames, 143 have smoke boxes (including the 3 pre-ignition frames, which show smoke) and 2 were labeled smoke-free (`E01_1610044421_+00120`, `E55_1746132227_+00300`). With the 15 HPWREN frames that gives **143 positives and 17 negatives, 149 boxes** in total. Re-check with `python code/check_labels.py` after any label change.
 
 **The instructor set has almost no smoke-free frames.** Every sequence is a fire, and all 40 pre-ignition frames belong to E24, whose earliest frame (−2400 s) already shows a plume on the horizon. So negatives have to come from another source (§4).
 
@@ -24,7 +24,7 @@ Fill in "Positives" and "Negatives" from `python code/check_labels.py` once labe
 ## 2. Instructor-provided data (`INSTR`)
 
 - **Where:** Nevadabox, https://nevada.box.com/s/dl5pfb9dxyt6rt3xlzkkayyqwl6b9igu
-- **Downloaded:** _[date]_ by _[name]_, into a local `training/` folder.
+- **Downloaded:** on or before 2026-11-25 (the day it was profiled; _TEAM: exact date_) by _TEAM: name_, into a local `training/` folder.
 - **Contents (checked 2026-11-25):**
   - 1,664 JPEG images, about 725 MB, all in one flat folder, no labels.
   - Resolution: 1,614 images at 3072×2048 and 50 at 2048×1536.
@@ -93,8 +93,8 @@ The brief asks us to split by sequence, camera, location, or event whenever that
 
 | Split | File | Sites | Events | # images | # positives | # negatives | # boxes |
 |---|---|---|---|---|---|---|---|
-| Train | `dataset/splits/train.txt` | 19 | 45 | 121 (111 + 10 smoke-free) | _TBD_ | _TBD_ | _TBD_ |
-| Internal val | `dataset/splits/val.txt` | 6: Mt. San Miguel, Mt. Wilson, Cuyamaca Peak, Boucher Hill, Santiago Peak, Upper Talega | 14 | 39 (34 + 5 smoke-free) | _TBD_ | _TBD_ | _TBD_ |
+| Train | `dataset/splits/train.txt` | 19 | 45 | 121 (111 instructor + 10 HPWREN) | 109 | 12 (2 instructor + 10 HPWREN) | 114 |
+| Internal val | `dataset/splits/val.txt` | 6: Mt. San Miguel, Mt. Wilson, Cuyamaca Peak, Boucher Hill, Santiago Peak, Upper Talega | 14 | 39 (34 instructor + 5 HPWREN) | 34 | 5 (HPWREN) | 35 |
 
 - Ratio 77/23 by image count. The val sites were chosen by hand (no random seed) to cover both San Diego County and the Los Angeles / Orange County cameras, so val measures generalization to unseen views.
 - The 10% QC sample (`dataset/qc_sample.txt`, 16 of 160 images) was drawn with seed 458: one random frame from each of 14 randomly chosen fires plus one pre-ignition frame, plus one smoke-free HPWREN frame added by hand.
@@ -123,3 +123,4 @@ Images that we looked at and decided not to use, with the reason. This includes 
 | 2026-11-25 | The 3 picked pre-ignition frames show smoke; kept as positives and listed in `dataset/preignition_smoke_ok.txt`. | |
 | 2026-11-25 | Found the instructor set has no smoke-free frames; planned `EXT-HPWREN-NEG` negatives and added `code/add_negatives.py`. | |
 | 2026-12-01 | Added 15 `EXT-HPWREN-NEG` smoke-free frames (10 train, 5 val) in `dataset/negatives_raw/`; selection now 160 images. Labeled the missed plume on E58_1747775374_+02099. | |
+| 2026-12-02 | Filled in positive/negative/box counts from the label files (143 positives, 17 negatives, 149 boxes). | |

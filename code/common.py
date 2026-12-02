@@ -129,6 +129,30 @@ def load_threshold(default: float = 0.25) -> float:
     return default
 
 
+FINAL_IMGSZ = 960  # model/best.pt was trained at 960 px (model/best_config.yaml)
+
+
+def load_imgsz(weights: str | Path | None = None, model=None, default: int = FINAL_IMGSZ) -> int:
+    """Inference size that matches how the weights were trained.
+
+    For the final model (model/best.pt) this is the ``imgsz`` saved in model/threshold.json.
+    For any other weights it is the ``imgsz`` stored in the checkpoint's training args.
+    Falls back to ``default`` (960) if neither is available.
+    """
+    is_final = weights is None or Path(weights).resolve() == DEFAULT_WEIGHTS.resolve()
+    if is_final and THRESHOLD_FILE.exists():
+        with open(THRESHOLD_FILE) as f:
+            val = json.load(f).get("imgsz")
+        if val:
+            return int(val)
+    if model is not None:
+        ckpt = getattr(model, "ckpt", None) or {}
+        val = (ckpt.get("train_args") or {}).get("imgsz") if isinstance(ckpt, dict) else None
+        if isinstance(val, (int, float)) and val > 0:
+            return int(val)
+    return default
+
+
 # --------------------------------------------------------------------------- #
 # Dataset helpers
 # --------------------------------------------------------------------------- #

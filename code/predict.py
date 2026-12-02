@@ -5,7 +5,7 @@ the image identifier, predicted boxes and class scores.
 
 Examples
 --------
-    # Default: model/best.pt, threshold from model/threshold.json (or 0.25)
+    # Default: model/best.pt, threshold and image size (960) from model/threshold.json
     python code/predict.py --source path/to/images --out predictions
 
     # For mAP scoring keep low-confidence boxes too
@@ -31,7 +31,8 @@ import time
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from common import CLASS_NAMES, DEFAULT_SEED, DEFAULT_WEIGHTS, list_images, load_threshold, set_seed  # noqa: E402
+from common import (CLASS_NAMES, DEFAULT_SEED, DEFAULT_WEIGHTS, list_images, load_imgsz,  # noqa: E402
+                    load_threshold, set_seed)
 
 
 def main() -> None:
@@ -41,7 +42,9 @@ def main() -> None:
     ap.add_argument("--conf", type=float, default=None,
                     help="Confidence threshold (default: model/threshold.json, else 0.25)")
     ap.add_argument("--iou", type=float, default=0.7, help="NMS IoU threshold")
-    ap.add_argument("--imgsz", type=int, default=640, help="Use the size the model was trained at")
+    ap.add_argument("--imgsz", type=int, default=None,
+                    help="Inference size (default: the size the model was trained at: imgsz in "
+                         "model/threshold.json for model/best.pt, i.e. 960; else the checkpoint's own)")
     ap.add_argument("--max-det", type=int, default=100)
     ap.add_argument("--device", default=None)
     ap.add_argument("--batch", type=int, default=8)
@@ -65,6 +68,8 @@ def main() -> None:
         (out / "images").mkdir(exist_ok=True)
 
     model = YOLO(args.weights)
+    if args.imgsz is None:
+        args.imgsz = load_imgsz(args.weights, model)
     print(f"Predicting on {len(images)} image(s) with {args.weights}, conf={conf}, imgsz={args.imgsz}")
 
     rows, by_image = [], {}
