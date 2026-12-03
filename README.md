@@ -9,15 +9,18 @@ dataset/    data.yaml, split lists, labels, annotation guide, data-source invent
 model/      train_config.yaml, final best.pt, best_config.yaml, threshold.json
 ```
 
-## Quick start (teammates: start here)
+## Quick start
 
-1. Get the code and install the packages (Python 3.10 to 3.13):
+1. Unzip the submitted code, open a terminal in the unzipped folder (the one that holds this
+   README, `code/`, `dataset/` and `model/`), and install the packages (Python 3.10 to 3.13).
+   Git is not needed.
 
    ```bash
-   git clone https://github.com/aannkooss/Data-Mining-Final-Project.git
-   cd Data-Mining-Final-Project
+   cd Data-Mining-Final-Project-main      # or whatever the unzipped folder is called
    pip install -r code/requirements.txt
    ```
+
+   All commands below are run from this folder.
 
 2. Download [wildfire_smoke_dataset.zip](https://drive.google.com/file/d/12KHbvqwmugaJthxOF1EF-l7B_2A2S2Tt/view?usp=sharing) from Google Drive (anywhere on your
    machine, e.g. `~/Downloads`). **Don't unzip it by hand.** Let the script put the images in place and
@@ -28,7 +31,7 @@ model/      train_config.yaml, final best.pt, best_config.yaml, threshold.json
    ```
 
    Expected: `Extracted 160 images ...` then `160 images in manifest, 0 newly copied, 0 missing`.
-   (Labels and split lists already come from git; the script only takes the images from the zip.)
+   (Labels and split lists are already in this folder; the script only takes the images from the zip.)
 
 3. Run things:
 
@@ -43,8 +46,7 @@ model/      train_config.yaml, final best.pt, best_config.yaml, threshold.json
    python code/train.py --set imgsz=960 name=exp_imgsz960
    ```
 
-`dataset/data.yaml` shows as modified in `git status` after step 2 because it now holds your local
-path. That's expected; don't commit it.
+Step 2 rewrites `dataset/data.yaml` with the dataset path on your machine. That's expected.
 
 `predict.py` runs the final model at the size it was trained at (960 px) and with the tuned
 confidence threshold (0.07), both read from `model/threshold.json`, so no extra flags are needed.
@@ -53,9 +55,9 @@ confidence threshold (0.07), both read from `model/threshold.json`, so no extra 
 
 **Download the labeled dataset:** [wildfire_smoke_dataset.zip](https://drive.google.com/file/d/12KHbvqwmugaJthxOF1EF-l7B_2A2S2Tt/view?usp=sharing) (Google Drive), then run `python code/prepare_dataset.py --from-zip <path to the zip>` (see Quick start).
 
-The images are **not in git**: the 145 instructor images are large and come from the course Box folder,
-so `dataset/images/` is in `.gitignore`. Only the labels, split lists, manifest and the 15 small
-HPWREN smoke-free frames (`dataset/negatives_raw/`) are committed. How the zip was built (already done once; only redo it if the image selection changes):
+The images are **not in this code folder**: the 145 instructor images are large and come from the course
+Box folder, so they are shared as a separate zip. Only the labels, split lists, manifest and the 15 small
+HPWREN smoke-free frames (`dataset/negatives_raw/`) are included here. How the zip was built (already done once; only redo it if the image selection changes):
 
 1. Download the instructor images (Nevadabox link in `dataset/data_source_inventory.md` §2) to e.g. `~/Downloads/training`.
 2. Rebuild the exact 160-image dataset and zip it with its labels:
@@ -70,7 +72,5 @@ HPWREN smoke-free frames (`dataset/negatives_raw/`) are committed. How the zip w
    instructor (view access, anyone with the link at the university), and paste the link here and in the report:
 
    **Dataset zip (160 images + labels, splits, data.yaml):** [wildfire_smoke_dataset.zip on Google Drive](https://drive.google.com/file/d/12KHbvqwmugaJthxOF1EF-l7B_2A2S2Tt/view?usp=sharing)
-
-Don't commit the zip or the instructor images to this repo (the zip name is already in `.gitignore`).
 
 Full instructions, experiment commands and output formats: [code/README.md](code/README.md).

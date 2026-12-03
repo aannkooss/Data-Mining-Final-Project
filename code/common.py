@@ -78,7 +78,10 @@ def environment_info() -> dict:
         info["ultralytics"] = ultralytics.__version__
     except ImportError:
         pass
+    # Only record the commit for a git checkout; an unzipped copy (or no git installed) just skips it.
     try:
+        if not (REPO_ROOT / ".git").exists():
+            raise FileNotFoundError
         info["git_commit"] = (
             subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=REPO_ROOT, stderr=subprocess.DEVNULL)
             .decode()

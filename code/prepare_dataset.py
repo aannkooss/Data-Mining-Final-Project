@@ -12,7 +12,7 @@ Usage (from the repo root):
 
 --from-zip takes the zip built by code/make_dataset_zip.py (shared on Google
 Drive, link in README.md), extracts only its images into dataset/images/
-(labels and splits come from git), and writes data.yaml for this machine.
+(labels and splits are already in the project folder), and writes data.yaml for this machine.
 
 If dataset/images/ holds images that are no longer in the manifest (for
 example after the selection was trimmed), the script lists them. Add
@@ -44,7 +44,7 @@ def extract_images(zip_path: Path, out: Path) -> int:
         for name in zf.namelist():
             parts = Path(name).parts
             if len(parts) != 4 or parts[:2] != ("dataset", "images") or parts[2] not in ("train", "val"):
-                continue  # labels, splits and data.yaml come from git / are rewritten below
+                continue  # labels and splits are already in the project; data.yaml is rewritten below
             dst = out / "images" / parts[2] / parts[3]
             dst.parent.mkdir(parents=True, exist_ok=True)
             with zf.open(name) as fsrc, open(dst, "wb") as fdst:
