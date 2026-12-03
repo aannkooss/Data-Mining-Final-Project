@@ -1,6 +1,7 @@
 # Code: smoke detector pipeline
 
 Single-class (`smoke`) YOLO detector. Every script has `--help` with examples.
+`Wildfire_Smoke_Detection.ipynb` in the project folder runs these scripts step by step and shows the results.
 All scripts can be run from any directory; paths in configs are relative to the repo root.
 The random seed is **42** everywhere (`model/train_config.yaml`, splits, sampling).
 
