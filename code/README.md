@@ -23,8 +23,9 @@ The random seed is **42** everywhere (`model/train_config.yaml`, splits, samplin
 pip install -r code/requirements.txt
 ```
 
-On Colab: `!git clone <repo> && cd Data-Mining-Final-Project && pip install -q -r code/requirements.txt`,
-then run the same commands with a `!` in front. Use `--device 0` for the GPU.
+Run this and every command below from the unzipped project folder (the one with `code/`, `dataset/`, `model/`).
+On Colab: upload the code zip, then `!unzip -q <code zip> && %cd <unzipped folder>` and
+`!pip install -q -r code/requirements.txt`, then run the same commands with a `!` in front. Use `--device 0` for the GPU.
 
 ## 1. Prepare the dataset and check labels
 
@@ -52,7 +53,8 @@ python code/train.py                     # uses model/train_config.yaml (yolo26n
 ```
 
 Results go to `runs/baseline/`. `run_info.json` there records the merged config, seed,
-Python/torch/ultralytics versions, GPU and git commit (what the brief asks you to report).
+Python/torch/ultralytics versions and GPU (what the brief asks you to report), plus the git commit
+when run from a git checkout (it is simply left out when running from the unzipped folder).
 If Colab disconnects: `python code/train.py --resume runs/baseline/weights/last.pt`.
 
 ## 3. Controlled experiments (change one thing at a time)

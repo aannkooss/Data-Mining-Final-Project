@@ -16,7 +16,7 @@ Promote a run's best checkpoint to model/best.pt (and save its exact config):
     python code/train.py --set name=final --promote
 
 Each run folder gets `run_info.json` with the merged config, seed, software
-versions, hardware and git commit, which is what the brief asks you to record.
+versions, hardware (and the git commit when run from a git checkout), which is what the brief asks you to record.
 """
 
 from __future__ import annotations
