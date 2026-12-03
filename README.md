@@ -3,11 +3,29 @@
 CS 458/658 group project: a single-class (`smoke`) object detector for outdoor wildfire camera images,
 fine-tuned from a pretrained YOLO model.
 
+## What's in this submission
+
+| Item | Where |
+|---|---|
+| Code notebook (whole pipeline, with outputs) | [`Wildfire_Smoke_Detection.ipynb`](Wildfire_Smoke_Detection.ipynb) |
+| Best model | [`model/best.pt`](model/best.pt) (YOLO26n at 960 px; threshold and image size in `model/threshold.json`) |
+| Dataset (160 images + YOLO labels, splits, data.yaml) | [wildfire_smoke_dataset.zip on Google Drive](https://drive.google.com/file/d/12KHbvqwmugaJthxOF1EF-l7B_2A2S2Tt/view?usp=sharing); labels and splits are also in `dataset/` |
+| Scripts the notebook calls | `code/` (see [code/README.md](code/README.md)) |
+| Saved results (metrics, curves, error galleries, training logs) | `results/` (see [results/README.md](results/README.md)) |
+
 ```
+Wildfire_Smoke_Detection.ipynb   walks through setup, dataset, label QC, training, evaluation,
+                                 threshold, error analysis, inference and the model-size study
 code/       dataset prep, label QC, training, evaluation, inference, visualization (see code/README.md)
 dataset/    data.yaml, split lists, labels, annotation guide, data-source inventory
-model/      train_config.yaml, final best.pt, best_config.yaml, threshold.json
+model/      best.pt (final model), train_config.yaml, best_config.yaml, threshold.json
+results/    saved evaluation metrics, figures and training logs for every run
 ```
+
+The notebook runs top to bottom on a CPU in about a minute: it uses the saved results where
+re-running would need the dataset images or a GPU. Open it with `jupyter notebook Wildfire_Smoke_Detection.ipynb`
+after step 1 below (`pip install jupyter` if needed); set `DATASET_ZIP` in its first cell to re-run
+the evaluation on the images too, and `RUN_TRAINING = True` to retrain.
 
 ## Quick start
 
